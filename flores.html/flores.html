@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulipanes Amarillos para Samantha 💛</title>
+    <style>
+        /* Reset y configuración general */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFD700;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        /* Contenedor principal */
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        /* Control de páginas */
+        .pagina {
+            display: none;
+        }
+
+        .pagina.activa {
+            display: block;
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        /* Títulos */
+        h1 {
+            font-size: 3em;
+            color: #FF6B35;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #FFA500;
+            margin-bottom: 30px;
+        }
+
+        .subtitulo {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .instruccion {
+            font-size: 1.3em;
+            color: #FF1493;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        /* Botones principales */
+        .btn {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3em;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Botón cerrar */
+        .btn-cerrar {
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            border: none;
+            color: white;
+            padding: 18px 35px;
+            font-size: 1.4em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        .btn-cerrar:hover {
+            background: linear-gradient(45deg, #ff3742, #ff2533);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Tulipanes decorativos */
+        .tulipanes-ramo {
+            font-size: 2.5em;
+            margin: 30px 0;
+            line-height: 0.8;
+            font-family: 'Arial Unicode MS', sans-serif;
+        }
+
+        .tulipan {
+            display: inline-block;
+            margin: 0 2px;
+            position: relative;
+        }
+
+        .tulipan-amarillo {
+            color: #FFD700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .tulipan-naranja {
+            color: #FFA500;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .tallo {
+            color: #228B22;
+            font-size: 0.6em;
+            display: block;
+            margin-top: -5px;
+        }
+
+        /* Tamaños de ramos */
+        .ramo-grande {
+            font-size: 3em;
+        }
+
+        .ramo-mediano {
+            font-size: 2.5em;
+        }
+
+        .ramo-pequeno {
+            font-size: 2em;
+        }
+
+        /* Input de fecha */
+        .input-fecha {
+            font-size: 1.5em;
+            padding: 10px;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px;
+            width: 250px;
+        }
+
+        /* Mensaje de amor */
+        .mensaje-amor {
+            font-size: 1.2em;
+            color: #555;
+            line-height: 1.6;
+            margin: 20px 0;
+            padding: 20px;
+            background: #FFF8DC;
+            border-radius: 15px;
+            border-left: 5px solid #FFD700;
+        }
+
+        /* Textos especiales */
+        .nombre {
+            font-size: 2em;
+            color: #FF1493;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .cachetitos {
+            font-size: 1.3em;
+            color: #FF69B4;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .firma {
+            font-size: 1.4em;
+            color: #4B0082;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .firma-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        /* Botón cerrar pequeño para la firma */
+        .btn-cerrar-pequeno {
+            background: #ff4757;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cerrar-pequeno:hover {
+            background: #ff3742;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Pantalla de despedida */
+        .despedida {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #FFD700;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: #333;
+        }
+
+        .despedida-contenido {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="contenidoPrincipal">
+        <!-- PORTADA INICIAL -->
+        <div class="pagina activa" id="portada1">
+            <h1>Tulipanes Amarillos</h1>
+            <div class="tulipanes-ramo ramo-mediano">
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span><br>
+                <span class="tallo">|||||||||||</span>
+            </div>
+            <div class="subtitulo">
+                Una sorpresa especial para alguien muy especial<br>
+                en el día más amarillo del año 💛
+            </div>
+            <button class="btn" onclick="siguientePagina()">
+                💛 Entrar a la sorpresa 💛
+            </button>
+            <br>
+            <div class="firma-container">
+                <div class="firma">Att: Damián Zambrano 💕</div>
+                <button class="btn-cerrar-pequeno" onclick="cerrarPagina()">
+                    ❌ Cerrar
+                </button>
+            </div>
+        </div>
+
+        <!-- SEGUNDA PORTADA -->
+        <div class="pagina" id="portada2">
+            <h2>Ramo especial para ti, mi amor</h2>
+            
+            <div class="tulipanes-ramo ramo-grande">
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span><br>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span><br>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span><br>
+                <span class="tallo"> TE AMO MUCHO </span>
+            </div>
+            
+            <div class="instruccion">
+                Escribe Nuestra fecha:
+            </div>
+
+            <input type="text" 
+                   class="input-fecha" 
+                   id="fechaInput" 
+                   placeholder="DD/MM/YYYY"
+                   onkeypress="verificarEnter(event)">
+            
+            <br>
+            <button class="btn" onclick="verificarFecha()">
+                Verificar fecha
+            </button>
+            <br>
+            <div class="firma-container">
+                <div class="firma">Att: Damián Zambrano 💕</div>
+                <button class="btn-cerrar-pequeno" onclick="cerrarPagina()">
+                    ❌ Cerrar
+                </button>
+            </div>
+        </div>
+
+        <!-- PÁGINA FINAL -->
+        <div class="pagina" id="paginaFinal">
+            <div class="tulipanes-ramo ramo-grande">
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span><br>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span><br>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span><br>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span><br>
+                <span class="tallo">Mis gordos hermosos </span>
+            </div>
+            
+            <div class="mensaje-amor">
+                Mi amor en este día tan especial de las flores amarillas, 
+                quiero recordarte lo mucho que significas para mí. Desde aquel 11 de agosto 
+                cuando te pedí que fueras mi novia, cada día a tu lado ha sido como un rayo 
+                de sol que ilumina mi vida. Eres mi tulipán amarillo favorito, la que hace 
+                que mi mundo sea más brillante y hermoso. Te amo con todo mi corazón. 💛
+            </div>
+            
+            <div class="nombre">Samantha Flores</div>
+            <div class="tulipanes-ramo ramo-pequeno">
+                <span class="tulipan tulipan-amarillo">❀</span>
+                <span class="tulipan tulipan-naranja">❀</span>
+                <span class="tulipan tulipan-amarillo">❀</span><br>
+                <span class="tallo">|||||||</span>
+            </div>
+            <div class="cachetitos">Cachetitos bonitos y hermosos mis gordos hermosos 😘💋</div>
+            
+            <div class="firma-container">
+                <div class="firma">Att: Damián Zambrano 💕</div>
+                <button class="btn-cerrar-pequeno" onclick="cerrarPagina()">
+                    ❌ Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE DESPEDIDA (OCULTA INICIALMENTE) -->
+    <div class="despedida oculto" id="pantallaDespedida">
+        <div class="despedida-contenido">
+            <div style="font-size: 3em; margin-bottom: 20px;">
+                <span style="color: #FFD700;">❀</span>
+                <span style="color: #FFA500;">❀</span>
+                <span style="color: #FFD700;">❀</span>
+            </div>
+            <h2 style="color: #FF1493; margin-bottom: 20px;">¡Hasta luego, mi amor!</h2>
+            <p style="font-size: 1.2em; color: #555; line-height: 1.6; margin-bottom: 20px;">
+                Gracias por ver tu sorpresa especial.<br>
+                Los tulipanes amarillos siempre estarán aquí<br>
+                esperándote cuando quieras volver. 💛
+            </p>
+            <div style="margin-bottom: 30px; font-size: 1.1em; color: #4B0082; font-weight: bold;">
+                Con amor,<br>Damián 💕
+            </div>
+            <button onclick="volverATulipanes()" class="btn">
+                🌷 Volver a ver los tulipanes 🌷
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Función para avanzar a la siguiente página
+        function siguientePagina() {
+            document.getElementById('portada1').classList.remove('activa');
+            document.getElementById('portada2').classList.add('activa');
+        }
+
+        // Función para verificar si se presionó Enter en el input
+        function verificarEnter(event) {
+            if (event.key === 'Enter') {
+                verificarFecha();
+            }
+        }
+
+        // Función para verificar la fecha ingresada
+        function verificarFecha() {
+            const fechaIngresada = document.getElementById('fechaInput').value.trim();
+            
+            // Verificar si la fecha es correcta (11 de agosto de 2024)
+            if (fechaIngresada === '11/08/2024' || fechaIngresada === '11/8/2024') {
+                // ¡Correcto! Mostrar página final
+                document.getElementById('portada2').classList.remove('activa');
+                document.getElementById('paginaFinal').classList.add('activa');
+                
+                // Mostrar mensaje de felicitación después de un pequeño delay
+                setTimeout(() => {
+                    alert('💛 ¡Correcto mi amor! Esta es tu sorpresa especial con tulipanes 🌷');
+                }, 500);
+                
+            } else {
+                // Fecha incorrecta - mostrar mensaje de ayuda
+                alert('💛 ¡Ay mi amor! Esa no es la fecha correcta. Piensa en agosto... 😘');
+                document.getElementById('fechaInput').value = '';
+                document.getElementById('fechaInput').focus();
+            }
+        }
+
+        // Función para cerrar la página (mostrar despedida)
+        function cerrarPagina() {
+            // Mostrar mensaje de confirmación
+            const confirmacion = confirm('💛 ¿Estás segura de que quieres cerrar tu sorpresa especial? 🌷\n\n¡Los tulipanes amarillos se van a poner tristes! 😢');
+            
+            if (confirmacion) {
+                // Mostrar mensaje de despedida
+                alert('💛 ¡Gracias por ver tus tulipanes amarillos, mi amor! 🌷\nTe amo mucho, Samantha 😘💕');
+                
+                // Ocultar contenido principal y mostrar pantalla de despedida
+                document.getElementById('contenidoPrincipal').classList.add('oculto');
+                document.getElementById('pantallaDespedida').classList.remove('oculto');
+            }
+        }
+
+        // Función para volver a ver los tulipanes
+        function volverATulipanes() {
+            // Ocultar pantalla de despedida y mostrar contenido principal
+            document.getElementById('pantallaDespedida').classList.add('oculto');
+            document.getElementById('contenidoPrincipal').classList.remove('oculto');
+            
+            // Resetear a la primera página
+            document.getElementById('portada1').classList.add('activa');
+            document.getElementById('portada2').classList.remove('activa');
+            document.getElementById('paginaFinal').classList.remove('activa');
+            
+            // Limpiar el input de fecha
+            document.getElementById('fechaInput').value = '';
+            
+            // Mostrar mensaje de bienvenida de regreso
+            setTimeout(() => {
+                alert('💛 ¡Bienvenida de vuelta a tus tulipanes, mi amor! 🌷');
+            }, 500);
+        }
+
+        // Mensaje de bienvenida cuando se carga la página
+        setTimeout(() => {
+            alert('💛 ¡Hola Samantha! Tengo una sorpresa especial para ti con tulipanes 🌷');
+        }, 1000);
+    </script>
+</body>
+</html>
